@@ -1,0 +1,25 @@
+{
+  "title": "B2B AI-Readiness Enricher input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Batch mode input. In Standby/MCP mode, call the enrich_b2b_domain tool instead.",
+  "properties": {
+    "domains": {
+      "title": "Company domains",
+      "type": "array",
+      "description": "Public company domains or URLs, e.g. stripe.com. Private/internal hosts are rejected (SSRF guard). Max 500 per run.",
+      "editor": "stringList",
+      "prefill": ["stripe.com", "linear.app"],
+      "default": []
+    },
+    "maxChargeUsd": {
+      "title": "Max charge (USD)",
+      "type": "number",
+      "description": "Hard budget cap for this run. No company is fetched once the next $0.015 charge would exceed it.",
+      "default": 1,
+      "minimum": 0,
+      "unit": "USD"
+    }
+  },
+  "required": []
+}

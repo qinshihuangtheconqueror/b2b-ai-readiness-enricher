@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "input": { "type": "string" },
+      "status": { "type": "string" },
+      "billed": { "type": "boolean" },
+      "chargedUsd": { "type": "number" },
+      "message": { "type": ["string", "null"] },
+      "domain": { "type": "string" },
+      "baseUrl": { "type": "string" },
+      "fetchedAt": { "type": "string" },
+      "reachable": { "type": "boolean" },
+      "documents": { "type": "object" },
+      "llmsTxt": { "type": "object" },
+      "aiCrawlers": { "type": "object" },
+      "pricing": { "type": "object" },
+      "trust": { "type": "object" },
+      "readiness": { "type": "object" },
+      "notes": { "type": "array" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "AI-readiness overview",
+      "transformation": {
+        "fields": [
+          "domain", "status", "billed", "readiness", "llmsTxt", "aiCrawlers", "pricing", "trust", "documents", "notes"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "billed": { "label": "Billed", "format": "boolean" },
+          "readiness": { "label": "Readiness (0-100)", "format": "object" },
+          "llmsTxt": { "label": "llms.txt", "format": "object" },
+          "aiCrawlers": { "label": "AI crawlers", "format": "object" },
+          "pricing": { "label": "Pricing", "format": "object" },
+          "trust": { "label": "Trust / docs", "format": "object" },
+          "documents": { "label": "Fetch status", "format": "object" },
+          "notes": { "label": "Notes", "format": "array" }
+        }
+      }
+    }
+  }
+}

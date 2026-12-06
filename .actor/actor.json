@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-ai-readiness-enricher",
+  "title": "B2B AI-Readiness Enricher (MCP) - llms.txt, AI crawlers, pricing, SOC 2",
+  "description": "Deterministic company enrichment for AI agents: llms.txt, GPTBot/ClaudeBot/PerplexityBot policy, public pricing, SOC 2 / ISO 27001 / GDPR / HIPAA, status page, OpenAPI. MCP server + batch mode. $15 per 1,000 companies.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}
