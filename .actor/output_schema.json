@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B AI-Readiness Enrichment Results",
+  "description": "Structured enrichment records (llms.txt, AI crawler policy, public pricing, SOC 2 / ISO 27001 / GDPR / HIPAA trust signals, OpenAPI/docs links, and 0-100 readiness score) stored in the default dataset.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Enriched B2B Companies",
+      "description": "Default dataset containing one structured enrichment object per processed company domain.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Overview Table View",
+      "description": "Summary view of domain, readiness score, llms.txt status, AI crawler policy, sales motion, and compliance signals.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
